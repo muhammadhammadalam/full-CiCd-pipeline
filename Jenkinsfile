@@ -15,10 +15,10 @@ pipeline {
         }
         stage('Build & Push to DockerHub') {
             steps {
-                bat 'docker build -t hammadalam/full-cicd-pipeline:latest .'
+                bat 'docker build -t muhammadhammadalam/full-cicd-pipeline:latest .'
                 withCredentials([usernamePassword(credentialsId: 'dockerhub', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
                     bat 'docker login -u %DOCKER_USER% -p %DOCKER_PASS%'
-                    bat 'docker push hammadalam/full-cicd-pipeline:latest'
+                    bat 'docker push muhammadhammadalam/full-cicd-pipeline:latest'
                 }
             }
         }
