@@ -31,4 +31,3 @@ pipeline {
         failure { echo 'Pipeline FAILED!' }
     }
 }
-
